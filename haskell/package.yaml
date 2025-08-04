@@ -49,6 +49,7 @@ tests:
     dependencies:
       - haskell
       - array
+      - containers
 
 executables:
   day12024:
