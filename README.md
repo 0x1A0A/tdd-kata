@@ -6,6 +6,8 @@ This repo contain solution of problem from checkio, leetcode and codeforces. Whi
 - C,C++
 - Ecmascript (typescript)
 - Rust
+- Haskell
+- Go
 
 ## How to run
 
@@ -37,4 +39,25 @@ Dependency
 ```bash
 cd rust
 cargo test
+```
+### Haskell
+Dependency
+- ghcup
+- stack
+
+Setup
+```bash
+ghcup install
+```
+Test
+```bash
+stack test
+```
+
+### Go
+Dependency
+- go
+
+```
+go test -v ./...
 ```
