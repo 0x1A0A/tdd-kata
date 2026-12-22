@@ -25,6 +25,7 @@ source-repository head
 
 library
   exposed-modules:
+      AdventOfCode.Solution
       AdventOfCode.Y2015.Day01
       AdventOfCode.Y2015.Day02
       AdventOfCode.Y2015.Day03
@@ -51,19 +52,10 @@ library
     , split
   default-language: Haskell2010
 
-executable day12024
+executable aoc
   main-is: Main.hs
   other-modules:
-      AdventOfCode.Y2015.Day01Runner
-      AdventOfCode.Y2015.Day02Runner
-      AdventOfCode.Y2015.Day03Runner
-      AdventOfCode.Y2015.Day04Runner
-      AdventOfCode.Y2015.Day05Runner
-      AdventOfCode.Y2015.Day06Runner
-      AdventOfCode.Y2015.Day07Runner
-      AdventOfCode.Y2015.Day08Runner
-      AdventOfCode.Y2015.Runner
-      AdventOfCode.Year
+      AdventOfCode.Registry
       Paths_haskell
   autogen-modules:
       Paths_haskell
@@ -73,6 +65,7 @@ executable day12024
   build-depends:
       array
     , base >=4.7 && <5
+    , containers
     , haskell
   default-language: Haskell2010
 
