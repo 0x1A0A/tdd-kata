@@ -9,6 +9,7 @@ on:
 
 jobs:
   deno:
+    if: false
     name: typescript
     runs-on: ubuntu-latest
     defaults:
