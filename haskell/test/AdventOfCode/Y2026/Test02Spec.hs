@@ -6,11 +6,16 @@ import Test.Hspec
 
 spec :: Spec
 spec = describe "Advent of Code 2026 Day 2" $ do
-  describe "part 1" $ do
-    it "should calulate robot walk distance" $ do
-      part1 solution "vvvvvv" `shouldBe` "35"
-      part1 solution "roygbv" `shouldBe` "11"
-      part1 solution "vbgyor" `shouldBe` "30"
+    describe "part 1" $ do
+        it "should calulate robot walk distance" $ do
+            part1 solution "vvvvvv" `shouldBe` "35"
+            part1 solution "roygbv" `shouldBe` "11"
+            part1 solution "vbgyor" `shouldBe` "30"
 
-    it "strip input and work correctly" $ do
-      part1 solution "vvvvvv\n" `shouldBe` "35"
+        it "strip input and work correctly" $ do
+            part1 solution "vvvvvv\n" `shouldBe` "35"
+    describe "part 2" $ do
+        it "should calulate maximum distance" $ do
+            part2 solution "vvvvvv" `shouldBe` "35"
+            part2 solution "vrvbvg" `shouldBe` "33"
+            part2 solution "roygbvroygbvroygbv" `shouldBe` "103"

@@ -1,11 +1,13 @@
 module AdventOfCode.Y2026.Day02 (solution) where
 
 import AdventOfCode.Solution (Solution (Solution))
+import Data.List (sortOn)
 import Data.Map (Map, (!))
 import qualified Data.Map as Map
+import Data.Ord (Down (Down))
 
 solution :: Solution
-solution = Solution (show . how_far 'r') (const "todo")
+solution = Solution (show . how_far 'r') (show . how_far 'r' . optimized 'r')
 
 work_table :: Map Char (Map Char Int)
 work_table = Map.fromList [r, o, y, g, b, v]
@@ -22,3 +24,10 @@ how_far start (x : xs) = if is_not_member start || is_not_member x then (how_far
   where
     is_not_member k = Map.notMember k work_table
 how_far _ [] = 0
+
+optimized :: Char -> String -> String
+optimized start s = map fst sorted
+  where
+    find_default = Map.findWithDefault 0
+    gain = map (\c -> (c, c `find_default` (work_table ! start))) s
+    sorted = sortOn (Down . snd) gain
