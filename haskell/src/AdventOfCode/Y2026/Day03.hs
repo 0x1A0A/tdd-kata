@@ -1,6 +1,7 @@
 module AdventOfCode.Y2026.Day03 (solution) where
 
 import AdventOfCode.Solution (Solution (..))
+import Data.List (tails)
 import Data.Set (Set)
 import qualified Data.Set as Set
 
@@ -28,14 +29,20 @@ parse_tree s =
 find_square :: Forest -> [(Pos, Pos)]
 find_square trees =
     [ (p, q)
-    | p@(r, c) <- tree_list
-    , q@(r', c') <- tree_list
-    , r' >= r
+    | (p@(_, c), q@(_, c')) <- pairs tree_list
     , c' > c
-    , let dx = c' - c
-    , let dy = r' - r
-    , (r + dx, c - dy) `Set.member` trees
-    , (r' + dx, c' - dy) `Set.member` trees
+    , let corners = other_corners p q
+    , fst corners `Set.member` trees
+    , snd corners `Set.member` trees
     ]
   where
-    tree_list = Set.toList trees
+    tree_list = Set.toAscList trees
+
+pairs :: [a] -> [(a, a)]
+pairs xs = [(a, b) | (a : rest) <- tails xs, b <- rest]
+
+other_corners :: Pos -> Pos -> (Pos, Pos)
+other_corners (r, c) (r', c') = ((r + dx, c - dy), (r' + dx, c' - dy))
+  where
+    dy = r' - r
+    dx = c' - c
