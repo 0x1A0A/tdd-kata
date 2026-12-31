@@ -37,3 +37,25 @@ spec = describe "Advent Of Code Day 03" $ do
             ]
         )
         `shouldBe` "5"
+  describe "part 2" $ do
+    it "combine all lines and find min pattern" $ do
+      part2
+        solution
+        ( unlines
+            [ "rro??",
+              "?g",
+              "?g???",
+              "??r?????",
+              "??g?",
+              "??",
+              "yy?v?o",
+              "???v",
+              "b?g??",
+              "?y??v?or",
+              "????r?o",
+              "??",
+              "?????",
+              "?r??v?r"
+            ]
+        )
+        `shouldBe` "16"

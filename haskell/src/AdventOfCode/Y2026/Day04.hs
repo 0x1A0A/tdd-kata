@@ -8,9 +8,10 @@ import Data.Maybe (fromJust, fromMaybe, isJust)
 type Pattern = [Maybe Int]
 
 solution :: Solution
-solution = Solution (show . sol1) (const "todo")
+solution = Solution (show . sol1) (show . sol2)
   where
     sol1 = foldr (+) 0 . (map find_min) . parse_input
+    sol2 = foldr (+) 0 . (map find_min) . parse_input . (filter (\c -> c /= '\n'))
 
 instruction :: String
 instruction = "roygbv"
