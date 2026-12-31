@@ -5,6 +5,7 @@ import AdventOfCode.Y2015.Day01 as Y2015D01
 import AdventOfCode.Y2026.Day01 as Y2026D01
 import AdventOfCode.Y2026.Day02 as Y2026D02
 import AdventOfCode.Y2026.Day03 as Y2026D03
+import AdventOfCode.Y2026.Day04 as Y2026D04
 import qualified Data.Map as Map
 
 solutions :: Map.Map (Int, Int) Solution
@@ -14,6 +15,7 @@ solutions =
         , ((2026, 1), Y2026D01.solution)
         , ((2026, 2), Y2026D02.solution)
         , ((2026, 3), Y2026D03.solution)
+        , ((2026, 4), Y2026D04.solution)
         ]
   where
 

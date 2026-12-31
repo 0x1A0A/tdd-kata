@@ -38,6 +38,7 @@ library
       AdventOfCode.Y2026.Day01
       AdventOfCode.Y2026.Day02
       AdventOfCode.Y2026.Day03
+      AdventOfCode.Y2026.Day04
   other-modules:
       Paths_haskell
   autogen-modules:
@@ -88,6 +89,7 @@ test-suite spec
       AdventOfCode.Y2026.Test01Spec
       AdventOfCode.Y2026.Test02Spec
       AdventOfCode.Y2026.Test03Spec
+      AdventOfCode.Y2026.Test04Spec
       Paths_haskell
   autogen-modules:
       Paths_haskell
