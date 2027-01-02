@@ -47,12 +47,12 @@ parseInst s
   | isPrefixOf "turn off" s = OFF (parse (insts !! 2) (insts !! 4))
   | isPrefixOf "toggle" s = TOGGLE (parse (insts !! 1) (insts !! 3))
   | otherwise = INVALID
-  where
-    insts = words s
-    parse a b = (parseCoords a, parseCoords b)
+ where
+  insts = words s
+  parse a b = (parseCoords a, parseCoords b)
 
 parseCoords :: String -> Pair
 parseCoords s = toCoord $ map read $ splitOn "," s
-  where
-    toCoord [a, b] = (a, b)
-    toCoord _ = (0, 0)
+ where
+  toCoord [a, b] = (a, b)
+  toCoord _ = (0, 0)

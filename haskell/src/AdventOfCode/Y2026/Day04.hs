@@ -9,9 +9,9 @@ type Pattern = [Maybe Int]
 
 solution :: Solution
 solution = Solution (show . sol1) (show . sol2)
-  where
-    sol1 = sum . (map find_min) . parse_input
-    sol2 = sum . (map find_min) . parse_input . (filter (\c -> c /= '\n'))
+ where
+  sol1 = sum . (map find_min) . parse_input
+  sol2 = sum . (map find_min) . parse_input . (filter (\c -> c /= '\n'))
 
 instruction :: String
 instruction = "roygbv"
@@ -23,14 +23,14 @@ cost start = do
 
 parse_input :: String -> [Pattern]
 parse_input s = map value $ lines s
-  where
-    value ss = map cost ss
+ where
+  value ss = map cost ss
 
 find_min :: Pattern -> Int
 find_min source = length $ fromMaybe source pat
-  where
-    candidates = [p | len <- [1 .. (length source)], let p = take len source]
-    pat = find (isJust . apply source) candidates
+ where
+  candidates = [p | len <- [1 .. (length source)], let p = take len source]
+  pat = find (isJust . apply source) candidates
 
 apply :: Pattern -> Pattern -> Maybe Pattern
 apply source pat = do

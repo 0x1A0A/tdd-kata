@@ -32,8 +32,8 @@ spec = describe "Advent Of Code Day 03" $ do
       part1
         solution
         ( unlines
-            [ "rgbrgbrgbrgbrgb",
-              "?rv"
+            [ "rgbrgbrgbrgbrgb"
+            , "?rv"
             ]
         )
         `shouldBe` "5"
@@ -42,20 +42,20 @@ spec = describe "Advent Of Code Day 03" $ do
       part2
         solution
         ( unlines
-            [ "rro??",
-              "?g",
-              "?g???",
-              "??r?????",
-              "??g?",
-              "??",
-              "yy?v?o",
-              "???v",
-              "b?g??",
-              "?y??v?or",
-              "????r?o",
-              "??",
-              "?????",
-              "?r??v?r"
+            [ "rro??"
+            , "?g"
+            , "?g???"
+            , "??r?????"
+            , "??g?"
+            , "??"
+            , "yy?v?o"
+            , "???v"
+            , "b?g??"
+            , "?y??v?or"
+            , "????r?o"
+            , "??"
+            , "?????"
+            , "?r??v?r"
             ]
         )
         `shouldBe` "16"

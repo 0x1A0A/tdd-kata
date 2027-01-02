@@ -19,6 +19,6 @@ escapeAndCount (x : xs)
 diffMem :: String -> Int
 diffMem "" = 0
 diffMem s = subtract actualString allString
-  where
-    allString = length s
-    actualString = subtract 2 $ countEscaped s
+ where
+  allString = length s
+  actualString = subtract 2 $ countEscaped s

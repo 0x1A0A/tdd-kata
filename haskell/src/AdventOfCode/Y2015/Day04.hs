@@ -14,8 +14,8 @@ mining :: String -> Int -> (String -> Bool) -> Int
 mining s i f
   | f hash_result = i
   | otherwise = mining s (i + 1) f
-  where
-    hash_result = hash (s ++ show i)
+ where
+  hash_result = hash (s ++ show i)
 
 hash :: String -> String
 hash s = B.unpack $ B16.encode $ MD5.hash $ B.pack s

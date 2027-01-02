@@ -27,8 +27,8 @@ move_santa ((x, y), visited_house) dir =
 
 part2 :: String -> Int
 part2 s = Set.size set
-  where
-    e = zip [(0 :: Integer) ..] s
-    santa_tanscript = map snd $ filter (even . fst) e
-    robo_tanscript = map snd $ filter (odd . fst) e
-    set = visited robo_tanscript $ visited santa_tanscript $ Set.singleton (0, 0)
+ where
+  e = zip [(0 :: Integer) ..] s
+  santa_tanscript = map snd $ filter (even . fst) e
+  robo_tanscript = map snd $ filter (odd . fst) e
+  set = visited robo_tanscript $ visited santa_tanscript $ Set.singleton (0, 0)
